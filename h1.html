@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <h2>Registration form</h2>
+
+    <form id="regform">
+        <div>
+            <label>name:
+                <input name="name">
+            </label>
+            <span class="err"></span>
+        </div>
+
+        <div>
+            <label>email:
+                <input name="email">
+            </label>
+            <span class="err"></span>
+        </div>
+
+        <div>
+            <label>phone:
+                <input name="phone">
+            </label>
+            <span class="err"></span>
+        </div>
+
+        <div>
+            <label>password:
+                <input type="password" name="password">
+            </label>
+            <span class="err"></span>
+        </div>
+
+        <button type="submit">register</button>
+    </form>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="validate1.js"></script>
+
+</body>
+</html>
+........
+$(document).ready(function() {
+
+    $("#regform").submit(function(e) {
+
+        e.preventDefault();
+
+        let valid = true;
+
+        $(".err").text("");
+
+        let name = $("input[name='name']").val().trim();
+        let email = $("input[name='email']").val().trim();
+        let phone = $("input[name='phone']").val().trim();
+        let password = $("input[name='password']").val();
+
+        if (name === "") {
+            alert("Enter your name");
+            valid = false;
+        }
+
+        if (email === "" || !email.includes("@") || !email.endsWith(".com")) {
+            alert("Enter valid mail");
+            valid = false;
+        }
+
+        if (phone === "" || phone.length != 10) {
+            alert("Enter valid phone number");
+            valid = false;
+        }
+
+        if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*]).{8,}$/.test(password)) {
+            alert("Enter valid password");
+            valid = false;
+        }
+
+        if (valid === true) {
+            alert("Form submitted successfully");
+        }
+
+    });
+
+});
